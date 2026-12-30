@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11181a">
+  <title>Strike Arena — Tactical FPS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game is-menu">
+    <div id="gameRoot" class="game-root"></div>
+    <div class="vignette"></div>
+    <div class="damage-flash" id="damageFlash"></div>
+
+    <header class="top-hud">
+      <a class="brand" href="#" aria-label="Strike Arena">
+        <span class="brand-icon">S</span>
+        <span>STRIKE<span class="brand-light"> ARENA</span><small>TRAINING GROUNDS</small></span>
+      </a>
+      <div class="round-info"><span class="round-dot"></span><span id="roundState">GÖREV HAZIR</span><b>•</b><span>BÖLÜM <strong id="levelDisplay">01</strong></span><b>•</b><span>KALAN <strong id="enemiesLeft">05</strong></span></div>
+      <div class="top-right"><span class="online-dot"></span> OFFLINE PRACTICE</div>
+    </header>
+
+    <section class="left-hud">
+      <div class="score-card">
+        <span class="label">SKOR</span>
+        <strong id="score">0000</strong>
+        <div class="score-divider"></div>
+        <div class="stat-line"><span>KALAN RAKİP</span><b id="enemiesLeftCard">5</b></div>
+        <div class="stat-line"><span>İSABET</span><b id="hits">0</b></div>
+        <div class="stat-line"><span>KAÇAN</span><b id="misses">0</b></div>
+        <div class="accuracy"><span>İSABET ORANI</span><b id="accuracy">—</b></div>
+        <div class="accuracy-track"><i id="accuracyBar"></i></div>
+      </div>
+      <div class="objective"><span class="objective-mark">✦</span><span><b>GÖREV</b><br>Düşmanları etkisiz hale getir</span></div>
+    </section>
+
+    <div class="crosshair" aria-hidden="true">
+      <i class="ch-top"></i><i class="ch-bottom"></i><i class="ch-left"></i><i class="ch-right"></i><b></b>
+    </div>
+    <div class="scope-overlay" id="scopeOverlay" hidden aria-hidden="true">
+      <div class="scope-lens"><i class="scope-horizontal"></i><i class="scope-vertical"></i><b></b></div>
+    </div>
+    <div class="hit-marker" id="hitMarker" aria-hidden="true">✕</div>
+    <div class="toast" id="toast"></div>
+    <div class="boss-health" id="bossHealth" hidden>
+      <div><strong>IRON GUARD · BOSS</strong><span id="bossHealthText">4200 / 4200</span></div>
+      <div class="boss-health-track"><i id="bossHealthBar"></i></div>
+    </div>
+
+    <div class="weapon">
+      <div class="weapon-name"><span class="weapon-type" id="weaponType">PISTOL · 2</span><strong id="weaponName">GLOCK 17</strong></div>
+      <div class="ammo">
+        <strong id="ammo">17</strong><span id="ammoDivider">/</span><b id="reserve">68</b>
+        <small id="ammoType">9MM</small>
+      </div>
+      <div class="reload-bar"><i id="reloadBar"></i></div>
+      <div class="weapon-slots" aria-label="Silah seçimi">
+        <button type="button" data-weapon-slot="1"><kbd>1</kbd> AK</button>
+        <button type="button" data-weapon-slot="2" class="selected"><kbd>2</kbd> GLOCK</button>
+        <button type="button" data-weapon-slot="3"><kbd>3</kbd> BIÇAK</button>
+        <button type="button" data-weapon-slot="4"><kbd>4</kbd> SNIPER</button>
+        <button type="button" data-weapon-slot="5" class="boss-weapon" hidden><kbd>5</kbd> RPG</button>
+      </div>
+    </div>
+
+    <footer class="bottom-hud">
+      <div class="team-mark">A</div>
+      <div class="map-name"><b id="mapName">DUSTFRONT</b><span id="mapSubtitle">DESERT FORTRESS</span></div>
+      <div class="controls-hint"><kbd>1</kbd>–<kbd>4</kbd> SİLAH <i>·</i> <kbd>SPACE</kbd> BOOST ×2</div>
+      <div class="health"><span>CAN</span><div class="health-track"><i id="healthBar"></i></div><b id="health">100</b><i>+</i></div>
+    </footer>
+
+    <section class="screen" id="startScreen">
+      <div class="start-panel">
+        <div class="eyebrow"><span></span> TACTICAL SIMULATION / 04</div>
+        <h1>STRIKE<br><em>ARENA</em></h1>
+        <p>Düşmanları etkisiz hale getir. Ateş altındayken siper kullan; canın sıfırlanmadan turu tamamla.</p>
+        <div class="map-select" aria-label="Harita seçimi">
+          <button type="button" class="map-choice selected" data-map-choice="1">
+            <span>MAP 01</span><strong>DUSTFRONT</strong><small>DESERT FORTRESS</small>
+          </button>
+          <button type="button" class="map-choice" data-map-choice="2">
+            <span>MAP 02</span><strong>HARBOR 09</strong><small>CONTAINER YARD</small>
+          </button>
+        </div>
+        <button id="startButton" class="start-button">BÖLÜM 1'E BAŞLA <b>→</b></button>
+        <div class="start-hints">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> HAREKET</span>
+          <span><kbd>FARE</kbd> NİŞAN AL</span>
+          <span><kbd>SOL TIK</kbd> ATEŞ · AK İLE BASILI TUT</span>
+          <span><kbd>R</kbd> ŞARJÖR DEĞİŞTİR</span>
+          <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> SİLAH SEÇ</span>
+          <span><kbd>4</kbd> SNIPER · SAĞ TIK SCOPE</span>
+          <span><kbd>SPACE</kbd> ×2 BOOST ZIPLA</span>
+          <span><kbd>5</kbd> RPG · BOSS BÖLÜMÜ</span>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <span>STRIKE ARENA <i>·</i> <b id="startMapName">DUSTFRONT</b></span>
+        <button class="donation-status" type="button" disabled title="Bağış bağlantısı eklendiğinde etkinleşecek." aria-label="Bağış yakında. Ödeme bağlantısı henüz eklenmedi.">♡ BAĞIŞ YAKINDA</button>
+      </div>
+    </section>
+
+    <section class="end-screen hidden" id="endScreen">
+      <div class="end-panel">
+        <span class="eyebrow" id="endEyebrow">GÖREV TAMAMLANDI</span>
+        <h2 id="endTitle">GÖREV<br><em>BİTTİ.</em></h2>
+        <div class="final-score"><span>TOPLAM SKOR</span><b id="finalScore">0000</b></div>
+        <button id="againButton" class="start-button">SONRAKİ BÖLÜM <b>→</b></button>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
