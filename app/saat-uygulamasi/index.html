@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>Tempo — Saat Uygulaması</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Tempo ana sayfa">
+        <span class="brand-icon">T</span>
+        <span>TEMPO<small>SAAT VE ZAMANLAYICI</small></span>
+      </a>
+      <span class="local-label"><i></i> YEREL SAAT</span>
+    </header>
+
+    <section class="clock-card" aria-label="Şu anki saat">
+      <div class="eyebrow">ŞU AN</div>
+      <div class="clock" id="clock" aria-live="off">--:--:--</div>
+      <div class="date" id="date">Tarih yükleniyor</div>
+    </section>
+
+    <nav class="tabs" aria-label="Saat araçları">
+      <button class="tab-button active" type="button" data-tab="alarmPanel">Alarm</button>
+      <button class="tab-button" type="button" data-tab="stopwatchPanel">Kronometre</button>
+      <button class="tab-button" type="button" data-tab="timerPanel">Geri sayım</button>
+    </nav>
+
+    <section class="panel active" id="alarmPanel">
+      <h1>Alarm kur</h1>
+      <p class="description">Alarmın çalması için bu sayfa açık kalmalı.</p>
+      <form class="alarm-form" id="alarmForm">
+        <label>
+          Saat
+          <input id="alarmTime" type="time" required>
+        </label>
+        <label class="label-field">
+          Etiket
+          <input id="alarmLabel" type="text" maxlength="32" placeholder="Örn. Ders">
+        </label>
+        <button class="button primary" type="submit">Alarm ekle</button>
+      </form>
+      <p class="status" id="alarmStatus" aria-live="polite"></p>
+      <ul class="alarm-list" id="alarmList"></ul>
+    </section>
+
+    <section class="panel" id="stopwatchPanel">
+      <h1>Kronometre</h1>
+      <p class="description">Süreyi başlat, duraklat veya tur kaydet.</p>
+      <div class="timer-display" id="stopwatchDisplay">00:00.00</div>
+      <div class="button-row">
+        <button class="button primary" id="stopwatchStart" type="button">Başlat</button>
+        <button class="button" id="stopwatchLap" type="button" disabled>Tur</button>
+        <button class="button" id="stopwatchReset" type="button">Sıfırla</button>
+      </div>
+      <ol class="lap-list" id="lapList"></ol>
+    </section>
+
+    <section class="panel" id="timerPanel">
+      <h1>Geri sayım</h1>
+      <p class="description">Dakika ve saniye belirle, süre bitince ses çalsın.</p>
+      <div class="timer-inputs">
+        <label>Dakika<input id="timerMinutes" type="number" min="0" max="99" value="5"></label>
+        <span>:</span>
+        <label>Saniye<input id="timerSeconds" type="number" min="0" max="59" value="0"></label>
+      </div>
+      <div class="timer-display" id="timerDisplay">05:00</div>
+      <div class="button-row">
+        <button class="button primary" id="timerStart" type="button">Başlat</button>
+        <button class="button" id="timerReset" type="button">Sıfırla</button>
+      </div>
+      <p class="status" id="timerStatus" aria-live="polite"></p>
+    </section>
+
+    <button class="button stop-sound" id="stopSound" type="button" hidden>Alarm sesini durdur</button>
+    <footer>Tempo · Cihazının yerel saatini kullanır</footer>
+  </main>
+</body>
+</html>
